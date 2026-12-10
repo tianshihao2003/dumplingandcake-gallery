@@ -1,0 +1,62 @@
+name: Deploy gallery
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: gallery-deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      S3_REGION: auto
+      S3_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      S3_BUCKET_NAME: ${{ secrets.R2_BUCKET }}
+      S3_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      S3_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      S3_CUSTOM_DOMAIN: https://afilmory.tsh520.cn
+      S3_PREFIX: photos/
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.3.2
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Restore photo cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            apps/web/public/thumbnails
+            apps/web/src/data/photos-manifest.json
+          key: photos-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.run_id }}
+          restore-keys: |
+            photos-${{ hashFiles('pnpm-lock.yaml') }}-
+            photos-
+
+      - name: Build manifest and thumbnails
+        run: pnpm build:manifest
+
+      - name: Build SPA
+        run: pnpm --filter @afilmory/web exec vite build
+
+      - name: Deploy to EdgeOne
+        run: npx -y edgeone@latest makers deploy ./apps/web/dist -n tsh520-gallery --site china -t "$EDGEONE_TOKEN"
+        env:
+          EDGEONE_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}

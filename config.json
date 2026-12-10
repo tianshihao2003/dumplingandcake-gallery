@@ -1,0 +1,23 @@
+{
+  "name": "tsh520 Gallery",
+  "title": "tsh520 Gallery",
+  "description": "tsh520 的照片集",
+  "url": "https://gallery.tsh520.cn",
+  "accentColor": "#86c9ae",
+  "author": {
+    "name": "tsh520",
+    "url": "https://gallery.tsh520.cn"
+  },
+  "beian": {
+    "icp": {
+      "enabled": true,
+      "number": "豫ICP备2025145348号-1",
+      "link": "https://beian.miit.gov.cn"
+    },
+    "police": {
+      "enabled": true,
+      "number": "豫公网安备41018402000785号",
+      "code": "41018402000785"
+    }
+  }
+}
