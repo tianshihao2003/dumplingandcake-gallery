@@ -1,12 +1,16 @@
 {
-  "name": "tsh520 Gallery",
-  "title": "tsh520 Gallery",
-  "description": "tsh520 的照片集",
+  "name": "团子和蛋糕",
+  "title": "团子和蛋糕的相册",
+  "description": "团子和蛋糕的照片集，记录生活里那些值得留下的瞬间。",
   "url": "https://gallery.tsh520.cn",
   "accentColor": "#86c9ae",
   "author": {
-    "name": "tsh520",
-    "url": "https://gallery.tsh520.cn"
+    "name": "团子和蛋糕",
+    "url": "https://blog.tsh520.cn",
+    "avatar": "https://blog.tsh520.cn/assets/ziyuan/tx.webp"
+  },
+  "social": {
+    "github": "https://github.com/tianshihao2003"
   },
   "beian": {
     "icp": {
