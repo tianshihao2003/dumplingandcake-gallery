@@ -5,11 +5,7 @@
 name: Deploy Afilmory Docs to Pages
 
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ['docs', 'main']
-
-  # Allows you to run this workflow manually from the Actions tab
+  # 仅手动触发，避免每次 push main 因未启用 GitHub Pages 而失败
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
