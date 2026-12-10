@@ -57,6 +57,14 @@ jobs:
         run: pnpm --filter @afilmory/web exec vite build
 
       - name: Deploy to EdgeOne
-        run: npx -y edgeone@latest makers deploy ./apps/web/dist -n tsh520-gallery --site china -t "$EDGEONE_TOKEN"
+        run: |
+          for attempt in 1 2 3; do
+            if npx -y edgeone@1.7.8 makers deploy ./apps/web/dist -n tsh520-gallery --area global -t "$EDGEONE_TOKEN"; then
+              exit 0
+            fi
+            echo "EdgeOne deploy attempt $attempt failed; retrying in 15s..."
+            sleep 15
+          done
+          exit 1
         env:
           EDGEONE_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
